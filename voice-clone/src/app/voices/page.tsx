@@ -103,10 +103,10 @@ export default function VoicesPage() {
 
   return (
     <div className="space-y-8">
-      <h1 className="text-2xl font-bold">声音管理</h1>
+      <h1 className="text-2xl font-bold tracking-tight">声音管理</h1>
 
       {/* 添加声音表单 */}
-      <Card>
+      <Card className="metal-shine">
         <CardHeader>
           <CardTitle>添加克隆声音</CardTitle>
         </CardHeader>
@@ -163,7 +163,7 @@ export default function VoicesPage() {
         ) : (
           <div className="space-y-2">
             {voices.map(voice => (
-              <Card key={voice.id}>
+              <Card key={voice.id} className="metal-shine">
                 <CardContent className="flex items-center justify-between py-4">
                   <div>
                     <p className="font-medium">{voice.name}</p>

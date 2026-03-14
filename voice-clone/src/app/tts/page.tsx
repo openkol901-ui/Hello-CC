@@ -88,9 +88,9 @@ export default function TTSPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold">文本转语音</h1>
+      <h1 className="text-2xl font-bold tracking-tight">文本转语音</h1>
 
-      <Card>
+      <Card className="metal-shine">
         <CardHeader>
           <CardTitle>生成设置</CardTitle>
         </CardHeader>
@@ -160,7 +160,7 @@ export default function TTSPage() {
 
       {/* 播放区域 */}
       {audioUrl && (
-        <Card>
+        <Card className="metal-shine">
           <CardHeader>
             <CardTitle>生成结果</CardTitle>
           </CardHeader>
