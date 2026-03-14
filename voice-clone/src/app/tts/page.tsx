@@ -30,7 +30,7 @@ const PRESET_VOICES = [
 export default function TTSPage() {
   const [text, setText] = useState('')
   const [voiceId, setVoiceId] = useState('')
-  const [format, setFormat] = useState<'mp3' | 'wav'>('mp3')
+  const [format, setFormat] = useState<'mp3' | 'wav' | 'mp4'>('mp3')
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
   const [audioUrl, setAudioUrl] = useState<string | null>(null)
@@ -138,13 +138,14 @@ export default function TTSPage() {
             {/* 格式选择 */}
             <div className="space-y-1">
               <Label>输出格式</Label>
-              <Select value={format} onValueChange={v => setFormat(v as 'mp3' | 'wav')}>
+              <Select value={format} onValueChange={v => setFormat(v as 'mp3' | 'wav' | 'mp4')}>
                 <SelectTrigger>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="mp3">MP3</SelectItem>
                   <SelectItem value="wav">WAV</SelectItem>
+                  <SelectItem value="mp4">MP4</SelectItem>
                 </SelectContent>
               </Select>
             </div>

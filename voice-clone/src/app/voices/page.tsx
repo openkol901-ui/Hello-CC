@@ -36,6 +36,28 @@ export default function VoicesPage() {
     fetchVoices()
   }, [])
 
+  async function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0] ?? null
+    if (!file) {
+      setAudioFile(null)
+      return
+    }
+    const url = URL.createObjectURL(file)
+    const audio = new Audio(url)
+    audio.addEventListener('loadedmetadata', () => {
+      URL.revokeObjectURL(url)
+      const duration = audio.duration
+      if (duration < 30 || duration > 90) {
+        setMessage(`音频时长为 ${Math.round(duration)} 秒，需在 30~90 秒之间`)
+        setAudioFile(null)
+        if (fileInputRef.current) fileInputRef.current.value = ''
+      } else {
+        setMessage('')
+        setAudioFile(file)
+      }
+    })
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     if (!name || !referenceText || !audioFile) {
@@ -91,7 +113,7 @@ export default function VoicesPage() {
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-1">
-              <Label htmlFor="name">声音名称</Label>
+              <Label htmlFor="name">人声名称</Label>
               <Input
                 id="name"
                 value={name}
@@ -105,18 +127,19 @@ export default function VoicesPage() {
                 id="audio"
                 ref={fileInputRef}
                 type="file"
-                accept=".mp3,.wav,.m4a"
-                onChange={e => setAudioFile(e.target.files?.[0] ?? null)}
+                accept=".mp3,.wav,.mp4"
+                onChange={handleFileChange}
               />
-              <p className="text-xs text-muted-foreground">建议 10~30 秒，清晰无噪音</p>
+              <p className="text-xs text-muted-foreground">仅支持 MP3 / WAV / MP4，时长 30~90 秒</p>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="referenceText">文字转录</Label>
+              <Label htmlFor="referenceText">文字内容</Label>
               <Textarea
                 id="referenceText"
+                className="placeholder:text-red-500"
                 value={referenceText}
                 onChange={e => setReferenceText(e.target.value)}
-                placeholder="与参考音频完全一致的文字内容"
+                placeholder="输入音频中说话的文字内容"
                 rows={3}
               />
             </div>

@@ -58,6 +58,8 @@ npx drizzle-kit migrate    # 应用迁移到 local.db
 
 **DB 实例**：`src/lib/db/index.ts` 在模块加载时同步初始化 `better-sqlite3`，导出单例 `db`，在所有 API Route 中直接 `import { db }`。
 
+**Fish Audio API 调用细节**：`model` 参数通过 HTTP 请求头（`'model': model`）传递，不在请求体中；`referenceAudio` 以 base64 字符串放在请求体字段 `reference_audio`。
+
 ### 核心文件
 
 | 文件 | 职责 |
@@ -67,6 +69,8 @@ npx drizzle-kit migrate    # 应用迁移到 local.db
 | `src/app/api/tts/route.ts` | POST，生成语音并流式返回 |
 | `src/app/api/voices/route.ts` | GET 列表 / POST 创建（FormData） |
 | `src/app/api/voices/[id]/route.ts` | DELETE 删除声音+文件 |
+| `src/app/tts/page.tsx` | TTS 主页面（Client Component），`/` 重定向到此 |
+| `src/app/voices/page.tsx` | 声音管理页面，上传参考音频克隆声音 |
 
 ### 环境变量
 
