@@ -127,10 +127,10 @@ export default function VoicesPage() {
                 id="audio"
                 ref={fileInputRef}
                 type="file"
-                accept=".mp3,.wav,.mp4"
+                accept=".mp3,.wav"
                 onChange={handleFileChange}
               />
-              <p className="text-xs text-muted-foreground">仅支持 MP3 / WAV / MP4，时长 30~90 秒</p>
+              <p className="text-xs text-muted-foreground">仅支持 MP3 / WAV，时长 30~90 秒</p>
             </div>
             <div className="space-y-1">
               <Label htmlFor="referenceText">文字内容</Label>

@@ -17,14 +17,14 @@ export async function DELETE(
       return NextResponse.json({ error: '声音不存在' }, { status: 404 })
     }
 
+    await db.delete(voices).where(eq(voices.id, id))
+
     const filePath = path.join(process.cwd(), 'public', voice.referenceAudioPath)
     try {
       await unlink(filePath)
     } catch {
       // 文件不存在时忽略
     }
-
-    await db.delete(voices).where(eq(voices.id, id))
 
     return NextResponse.json({ success: true })
   } catch (error) {

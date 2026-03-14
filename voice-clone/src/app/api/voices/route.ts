@@ -25,10 +25,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: '缺少必填字段' }, { status: 400 })
     }
 
+    // 文件大小限制：最大 20MB
+    const MAX_FILE_SIZE = 20 * 1024 * 1024
+    if (audioFile.size > MAX_FILE_SIZE) {
+      return NextResponse.json({ error: '音频文件不能超过 20MB' }, { status: 400 })
+    }
+
+    // 扩展名白名单校验
+    const ALLOWED_EXTENSIONS = ['mp3', 'wav']
+    const ext = audioFile.name.split('.').pop()?.toLowerCase() || ''
+    if (!ALLOWED_EXTENSIONS.includes(ext)) {
+      return NextResponse.json({ error: '仅支持 MP3 / WAV 格式' }, { status: 400 })
+    }
+
     const audioDir = path.join(process.cwd(), 'public', 'audio')
     await mkdir(audioDir, { recursive: true })
-
-    const ext = audioFile.name.split('.').pop() || 'mp3'
     const fileName = `${randomUUID()}.${ext}`
     const filePath = path.join(audioDir, fileName)
     const buffer = Buffer.from(await audioFile.arrayBuffer())
