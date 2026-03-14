@@ -88,7 +88,7 @@ export default function TTSPage() {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-bold tracking-tight">文本转语音</h1>
+      <h1 className="text-2xl font-bold tracking-tight text-red-500">文本转语音</h1>
 
       <Card className="metal-shine">
         <CardHeader>
